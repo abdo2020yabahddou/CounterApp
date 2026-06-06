@@ -11,15 +11,19 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material.Button
-import androidx.compose.material.MaterialTheme
-import androidx.compose.material.OutlinedTextField
+import androidx.compose.material3.Button
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.counterapp.ui.theme.CounterAppTheme
@@ -32,7 +36,7 @@ class MainActivity : ComponentActivity() {
             CounterAppTheme {
                 Surface(
                     modifier = Modifier.fillMaxSize(),
-                    color = MaterialTheme.colors.background
+                    color = MaterialTheme.colorScheme.primary
                 ) {
                     CounterView()
                 }
@@ -45,6 +49,8 @@ class MainActivity : ComponentActivity() {
 fun CounterView() {
 
     val viewModelCounter: ViewModelCounter = viewModel()
+
+    TopBar()
 
     Column(
         modifier = Modifier
@@ -65,25 +71,44 @@ fun CounterView() {
             horizontalArrangement = Arrangement.SpaceEvenly,
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Button(onClick = {
-                viewModelCounter.increment()
-            }) {
-                Text(text = "Increment")
-            }
-            Button(onClick = {
-                viewModelCounter.reset()
-            }) {
-                Text("Reset")
-            }
-            Button(onClick = {
-                viewModelCounter.decrement()
-            }) {
-                Text("Decrement")
-            }
+            ButtonClick(
+                onClick = { viewModelCounter.increment() },
+                title = "Increment"
+            )
 
+            ButtonClick(
+                onClick = { viewModelCounter.reset() },
+                title = "Reset"
+            )
+
+            ButtonClick(
+                onClick = { viewModelCounter.decrement() },
+                title = "Decrement"
+            )
         }
-
     }
 }
 
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun TopBar() {
+    TopAppBar(
+        title = { Text("CounterApp") }, colors = TopAppBarDefaults.topAppBarColors(
+            titleContentColor = MaterialTheme.colorScheme.primary
+        )
+    )
+}
+
+@Composable
+fun ButtonClick(title: String, onClick: () -> Unit) {
+    Button(onClick = onClick) {
+        Text(text = title)
+    }
+}
+
+@Preview(showBackground = true)
+@Composable
+fun CounterPreview() {
+    CounterView()
+}
 
